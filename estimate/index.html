@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trades estimate request — TheoryCraft demo</title>
+    <meta name="description" content="Static estimate request demo. The photo stays in the browser and is not uploaded." />
+    <meta name="theme-color" content="#070b16" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../" aria-label="TheoryCraft home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 3.5 27 10v12L16 28.5 5 22V10L16 3.5Z" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M16 3.5v25M5 10l11 6.5L27 10" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7" />
+          </svg>
+          <span>TheoryCraft</span>
+        </a>
+        <a class="btn btn-primary header-cta" href="tel:+15418330643">Call Bella</a>
+      </div>
+    </header>
+    <main id="main" class="page-main">
+      <div class="wrap form-wrap">
+        <p class="eyebrow">Demo · trades estimate</p>
+        <h1>Request an estimate.</h1>
+        <p class="lede">A lean demo for a trades shop. Describe the job, add a photo, and leave a phone number or email. This static demo keeps the photo in the browser and does not upload it. No price is promised on this page.</p>
+        <form id="estimate-form" class="stack-form" novalidate>
+          <label>Name
+            <input name="customer_name" maxlength="120" required autocomplete="name" />
+          </label>
+          <label>Phone or email
+            <input name="contact" maxlength="120" required />
+          </label>
+          <label>Trade
+            <select name="trade" required>
+              <option value="">Choose one</option>
+              <option value="plumbing">Plumbing</option>
+              <option value="electrical">Electrical</option>
+              <option value="hvac">Heating and cooling</option>
+              <option value="roofing">Roofing</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>The job
+            <textarea name="details" minlength="12" maxlength="2000" required rows="4" placeholder="What needs work, and where is it?"></textarea>
+          </label>
+          <label>Photo of the job
+            <input name="photo" id="estimate-photo" type="file" accept="image/jpeg,image/png,image/webp" required />
+          </label>
+          <img id="estimate-preview" class="estimate-preview" alt="" hidden />
+          <p id="estimate-status" class="form-status" role="status"></p>
+          <button class="btn btn-primary" type="submit">Send the request</button>
+        </form>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-base">
+        <p>Questions? Call Bella at <a href="tel:+15418330643">541-833-0643</a>.</p>
+        <p><a href="../">Home</a></p>
+        <p>© 2026 Dojo Studios LLC. Veneta, Oregon.</p>
+      </div>
+    </footer>
+    <script src="estimate.js" defer></script>
+  </body>
+</html>

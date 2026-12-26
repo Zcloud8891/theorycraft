@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TheoryCraft: Your app, one-shot. $1,500 flat.</title>
+    <meta
+      name="description"
+      content="TheoryCraft builds your app in one shot for $1,500 flat. Describe the idea, and we deliver a working app or site, launch marketing, and payments wired in."
+    />
+    <meta name="theme-color" content="#070b16" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="./" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+    <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="TheoryCraft: Your app, one-shot. $1,500 flat." />
+    <meta
+      property="og:description"
+      content="TheoryCraft builds your app in one shot for $1,500 flat. Describe the idea, and we deliver a working app or site, launch marketing, and payments wired in."
+    />
+    <meta property="og:image" content="og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TheoryCraft: Your app, one-shot. $1,500 flat." />
+    <meta
+      name="twitter:description"
+      content="TheoryCraft builds your app in one shot for $1,500 flat. Describe the idea, and we deliver a working app or site, launch marketing, and payments wired in."
+    />
+    <meta name="twitter:image" content="og.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "TheoryCraft",
+        "description": "Done-for-you AI app factory. Describe an idea and receive a working app or site, launch marketing and outreach, and payments wired in.",
+        "telephone": "+1-541-833-0643",
+        "email": "jeremy@dojoreceptionist.com",
+        "areaServed": "US",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Dojo Studios LLC",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Veneta",
+            "addressRegion": "OR",
+            "addressCountry": "US"
+          }
+        }
+      }
+    </script>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="TheoryCraft home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 3.5 27 10v12L16 28.5 5 22V10L16 3.5Z" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M16 3.5v25M5 10l11 6.5L27 10" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7" />
+          </svg>
+          <span>TheoryCraft</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#how">How it works</a>
+          <a href="#work">Built by TheoryCraft</a>
+          <a href="#offers">Offers</a>
+          <a href="intake/">Describe your idea</a>
+        </nav>
+        <a class="btn btn-primary header-cta" href="tel:+15418330643">Call Bella</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Dojo Studios LLC · Veneta, Oregon</p>
+            <h1>You describe the idea.<br />We deliver the business.</h1>
+            <p class="hero-next">Take your idea to the next level.</p>
+            <p class="lede">
+              TheoryCraft is a done-for-you AI app factory. One conversation, then a one-shot black box:
+              a working app or site, launch marketing and outreach, and payments wired in.
+              Each app ships with its own caretaker bot, and the Care Plan keeps that bot on after launch.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="tel:+15418330643">Call Bella</a>
+              <a class="btn btn-ghost" href="intake/">Describe your idea</a>
+            </div>
+            <p class="hero-note">
+              Bella is our AI receptionist. She takes the idea by phone at
+              <a href="tel:+15418330643">541-833-0643</a>.
+              Prefer writing?
+              <a href="mailto:jeremy@dojoreceptionist.com?subject=TheoryCraft%20idea">jeremy@dojoreceptionist.com</a>
+              with the subject “TheoryCraft idea”.
+            </p>
+          </div>
+
+          <div class="hero-visual" id="hero-visual">
+            <div class="hero-art" aria-hidden="true">
+              <canvas id="field"></canvas>
+              <div class="scene">
+                <div class="halo"></div>
+                <div class="orbit orbit-a"></div>
+                <div class="orbit orbit-b"></div>
+                <div class="cube">
+                  <div class="face front">
+                    <span class="face-kicker">Black box</span>
+                    <span class="face-line"></span>
+                    <span class="face-line short"></span>
+                    <span class="face-line"></span>
+                    <span class="face-meta">Spec · Build · Launch</span>
+                  </div>
+                  <div class="face back"></div>
+                  <div class="face right"></div>
+                  <div class="face left"></div>
+                  <div class="face top"></div>
+                  <div class="face bottom"></div>
+                </div>
+              </div>
+              <p class="visual-caption">One sealed delivery. Product, launch, and payments.</p>
+            </div>
+            <div class="theme-player">
+              <audio id="theme-audio" preload="none" src="audio/the-black-box.mp3"></audio>
+              <button class="theme-btn" id="theme-play" type="button" aria-pressed="false" aria-label="Play theme">
+                Play
+              </button>
+              <div class="theme-copy">
+                <p class="theme-label">Theme: The Black Box</p>
+                <p class="theme-credit">
+                  <a href="audio/the-black-box.mp3">The Black Box, by Dojo Studios</a>
+                </p>
+              </div>
+              <button class="theme-btn theme-mute" id="theme-mute" type="button" aria-pressed="false" aria-label="Mute theme">
+                Mute
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contrast reveal">
+        <div class="wrap">
+          <p>Other tools give you an app. <strong>We give you a business.</strong></p>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">How it works</p>
+            <h2>From a spoken idea to a live offer.</h2>
+            <p class="section-lede">
+              Quality comes from a spec-first process, proven templates, and agents that test and review their own work.
+            </p>
+          </div>
+          <ol class="steps">
+            <li class="reveal">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Describe your idea</h3>
+                <p>Call Bella, or use the intake form, and say what the business should do, who it is for, and how you want to get paid.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num">02</span>
+              <div>
+                <h3>We write the spec</h3>
+                <p>Before anything is built, we write the spec: screens, flows, payments, and the launch plan.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num">03</span>
+              <div>
+                <h3>We build, test and launch</h3>
+                <p>Proven templates, then agents that test and review the work. The app or site goes live with payments in place.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num">04</span>
+              <div>
+                <h3>You get customers</h3>
+                <p>Launch marketing and outreach go out with the product, so people can find the offer and get in touch.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num">05</span>
+              <div>
+                <h3>The caretaker bot stays on</h3>
+                <p>Each app ships with its own caretaker bot. It watches the live app, opens tested fixes, and keeps polishing after launch. The Care Plan includes that bot.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="get">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">What you get</p>
+            <h2>The whole delivery, not a starter kit.</h2>
+            <p class="section-lede">
+              Prompt-to-app builders stop at a draft and ask you to keep iterating. TheoryCraft hands you a running business.
+            </p>
+          </div>
+          <div class="deliver-grid">
+            <article class="deliver reveal">
+              <h3>A working app or site</h3>
+              <p>The product itself, built to the spec and ready for real use.</p>
+            </article>
+            <article class="deliver reveal">
+              <h3>Launch marketing</h3>
+              <p>The first public push: positioning, pages, and the materials that introduce the offer.</p>
+            </article>
+            <article class="deliver reveal">
+              <h3>Outreach</h3>
+              <p>A launch sequence that puts the business in front of people who may want it.</p>
+            </article>
+            <article class="deliver reveal">
+              <h3>Payments wired in</h3>
+              <p>Checkout is part of the build, so the offer can take payment when it goes live.</p>
+            </article>
+            <article class="deliver reveal">
+              <h3>A spec you can read</h3>
+              <p>The work starts on paper. You see what will be built before the black box opens.</p>
+            </article>
+            <article class="deliver reveal">
+              <h3>Tested and reviewed</h3>
+              <p>Agents test and review their own work before launch, using the spec as the standard.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="who">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Who it’s for</p>
+            <h2>Built for people who need the business, not another builder.</h2>
+          </div>
+          <div class="who-grid">
+            <article class="who reveal">
+              <p class="who-index">01</p>
+              <h3>Small businesses</h3>
+              <p>You need a real site or app, a way to get paid, and a launch. You do not need to learn a new tool to get there.</p>
+            </article>
+            <article class="who reveal">
+              <p class="who-index">02</p>
+              <h3>Solo founders</h3>
+              <p>You have the idea and the customer in mind. TheoryCraft turns that into a product, a launch, and payments.</p>
+            </article>
+            <article class="who reveal">
+              <p class="who-index">03</p>
+              <h3>Creators</h3>
+              <p>You want a product around the work you already make, with outreach and checkout included in the delivery.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="caretaker">
+        <div class="wrap">
+          <div class="caretaker-feature reveal">
+            <p class="eyebrow">The Next Level</p>
+            <h2>Your app keeps getting better on its own.</h2>
+            <p class="section-lede">
+              Every TheoryCraft app ships with its own caretaker bot. After launch it keeps maintaining, upgrading, and polishing the live app. The Care Plan includes that bot.
+            </p>
+          </div>
+          <div class="caretaker-points">
+            <article class="deliver reveal">
+              <h3>Watches errors and uptime</h3>
+              <p>It checks whether the live app is up and looks at errors as they show up, so a broken page or a failed request is less likely to sit unnoticed.</p>
+            </article>
+            <article class="deliver reveal">
+              <h3>Fixes bugs in tested pull requests</h3>
+              <p>When it can reproduce a bug, it opens a pull request and runs the app’s checks before that change is proposed for the live site.</p>
+            </article>
+            <article class="deliver reveal">
+              <h3>Monthly polish, with a changelog</h3>
+              <p>Once a month it does a polish pass: small upgrades, cleanup, and a changelog of what changed, so the owner can see the work.</p>
+            </article>
+            <article class="deliver reveal">
+              <h3>You approve money and data</h3>
+              <p>Anything that touches payments, login, or stored data waits for the owner. Low-risk fixes can move when the checks are green. Bella stays at <a href="tel:+15418330643">541-833-0643</a>.</p>
+            </article>
+          </div>
+          <p class="caretaker-note reveal">
+            The caretaker watches, proposes tested fixes, and records what it changed. It does not guarantee zero bugs, perfect uptime, or an app that never needs a person.
+          </p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#offers">See the Care Plan</a>
+            <a class="btn btn-ghost" href="tel:+15418330643">Call Bella</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="work">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Built by TheoryCraft</p>
+            <h2>Live work you can open today.</h2>
+            <p class="section-lede">Portfolio proof from work already live, plus the booking, estimate, and Dojo Punch demos.</p>
+          </div>
+          <p class="work-group reveal">Portfolio proof</p>
+          <div class="work-grid">
+            <article class="work-card reveal">
+              <a class="work-shot" href="https://dojoreceptionist.com/" target="_blank" rel="noopener noreferrer">
+                <img src="portfolio/bella.jpg" width="1280" height="800" alt="Bella demo site, with the call button for 541-833-0643" />
+              </a>
+              <div class="work-copy">
+                <p class="offer-kicker">Bella the AI receptionist</p>
+                <h3>Call and hear her</h3>
+                <p>Call <a href="tel:+15418330643">541-833-0643</a> to hear Bella, the AI receptionist.</p>
+                <a class="btn btn-ghost" href="https://dojoreceptionist.com/" target="_blank" rel="noopener noreferrer">Open the Bella site</a>
+              </div>
+            </article>
+            <article class="work-card reveal">
+              <a class="work-shot" href="https://zcloud8891.github.io/oregon-permit-practice/" target="_blank" rel="noopener noreferrer">
+                <img src="portfolio/permit.jpg" width="1280" height="800" alt="Oregon permit practice site with language choices" />
+              </a>
+              <div class="work-copy">
+                <p class="offer-kicker">Permit app</p>
+                <h3>Oregon permit practice in 8 languages</h3>
+                <p>Free practice for the Oregon Class C knowledge test, in the languages Oregon DMV tests in.</p>
+                <a class="btn btn-ghost" href="https://zcloud8891.github.io/oregon-permit-practice/" target="_blank" rel="noopener noreferrer">Open the permit app</a>
+              </div>
+            </article>
+            <article class="work-card reveal">
+              <a class="work-shot" href="https://battle-world.dojostudios.workers.dev/" target="_blank" rel="noopener noreferrer">
+                <img src="portfolio/valley.jpg" width="1280" height="800" alt="Dojo Valley, also called Battle World, a 3D town of Dojo projects" />
+              </a>
+              <div class="work-copy">
+                <p class="offer-kicker">Dojo Valley / Battle World</p>
+                <h3>A live 3D town of Dojo projects</h3>
+                <p>Projects stand in their real cities around Veneta. Drag to look around, then tap a place.</p>
+                <a class="btn btn-ghost" href="https://battle-world.dojostudios.workers.dev/" target="_blank" rel="noopener noreferrer">Enter Dojo Valley</a>
+              </div>
+            </article>
+          </div>
+          <p class="work-group reveal">Demos</p>
+          <div class="work-grid">
+            <article class="work-card reveal">
+              <a class="work-shot" href="booking/">
+                <img src="portfolio/booking.jpg" width="1280" height="800" alt="Booking and deposit demo for a repair shop" />
+              </a>
+              <div class="work-copy">
+                <p class="offer-kicker">Booking and deposit</p>
+                <h3>Hold a visit with a deposit</h3>
+                <p>A static demo of the booking template. A customer picks a service and time. The deposit is shown, and checkout stays off so nothing is charged.</p>
+                <a class="btn btn-ghost" href="booking/">Open the booking demo</a>
+              </div>
+            </article>
+            <article class="work-card reveal">
+              <a class="work-shot" href="estimate/">
+                <img src="portfolio/estimate.jpg" width="1280" height="800" alt="Trades estimate request demo with a photo upload" />
+              </a>
+              <div class="work-copy">
+                <p class="offer-kicker">Trades estimate</p>
+                <h3>Send the job and a photo</h3>
+                <p>A lean request form for a trades shop. The photo stays in the browser on this static demo.</p>
+                <a class="btn btn-ghost" href="estimate/">Open the estimate demo</a>
+              </div>
+            </article>
+            <article class="work-card reveal">
+              <a class="work-shot" href="https://dojo-punch.dojostudios.workers.dev/" target="_blank" rel="noopener noreferrer">
+                <img src="portfolio/punch.jpg" width="1280" height="800" alt="Dojo Punch loyalty card demo for a shop" />
+              </a>
+              <div class="work-copy">
+                <p class="offer-kicker">Dojo Punch-style loyalty</p>
+                <h3>A punch card for each customer</h3>
+                <p>Dojo Punch is the existing $39/mo loyalty card for shops. This demo uses that product instead of a new cafe punch card.</p>
+                <a class="btn btn-ghost" href="https://dojo-punch.dojostudios.workers.dev/" target="_blank" rel="noopener noreferrer">Open Dojo Punch</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="offers">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Offers</p>
+            <h2>One price. No revenue share. You keep 100%.</h2>
+            <p class="section-lede">Builds are a one-time fee. Fast Build is $1,500. The Care Plan is $149/mo and includes the caretaker bot. Checkout is on Stripe. Each buy button opens in its own tab. Call Bella stays next to it if you want to talk first.</p>
+          </div>
+          <div class="offer-grid">
+            <article class="offer offer-featured reveal">
+              <p class="offer-kicker">One-time</p>
+              <h3>Fast Build</h3>
+              <p class="offer-price">$1,500 one-time</p>
+              <p>Live in about a week. A defined spec, a working app or site, launch marketing and outreach, and payments wired in. One price. You keep 100%.</p>
+              <div class="offer-actions">
+                <a class="btn btn-primary" href="https://buy.stripe.com/aFa00kf3e5qOchr1aIfIs04" target="_blank" rel="noopener noreferrer">Buy Fast Build</a>
+                <a class="btn btn-ghost" href="tel:+15418330643">Call Bella</a>
+              </div>
+              <p class="offer-terms">By checking out you agree to our <a href="terms/">Terms</a>.</p>
+            </article>
+            <article class="offer reveal">
+              <p class="offer-kicker">After launch</p>
+              <h3>Care Plan</h3>
+              <p class="offer-price">$149/mo</p>
+              <p>Includes the caretaker bot. Hosting, error and uptime watch, tested bug-fix pull requests, and a monthly polish pass with a changelog. You approve anything that touches money or data.</p>
+              <div class="offer-actions">
+                <a class="btn btn-primary" href="https://buy.stripe.com/7sY5kEf3eg5s81bdXufIs06" target="_blank" rel="noopener noreferrer">Buy Care Plan</a>
+                <a class="btn btn-ghost" href="tel:+15418330643">Call Bella</a>
+              </div>
+              <p class="offer-terms">By checking out you agree to our <a href="terms/">Terms</a>.</p>
+            </article>
+          </div>
+          <p class="offer-alt reveal">
+            Prefer to talk first?
+            <a href="tel:+15418330643">Call Bella at 541-833-0643</a>
+            or
+            <a href="mailto:jeremy@dojoreceptionist.com?subject=TheoryCraft%20idea">email jeremy@dojoreceptionist.com</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="wrap faq-wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">FAQ</p>
+            <h2>Straight answers before you call.</h2>
+          </div>
+          <div class="faq reveal">
+            <details>
+              <summary>How do I start?</summary>
+              <p>Call Bella at <a href="tel:+15418330643">541-833-0643</a>, or <a href="intake/">describe your idea</a> on the intake page. You can also email <a href="mailto:jeremy@dojoreceptionist.com?subject=TheoryCraft%20idea">jeremy@dojoreceptionist.com</a> with the subject “TheoryCraft idea”.</p>
+            </details>
+            <details>
+              <summary>How is this different from app builders?</summary>
+              <p>Other tools give you an app and leave the rest to you. TheoryCraft delivers the product, the launch marketing and outreach, and payments wired in.</p>
+            </details>
+            <details>
+              <summary>What do you need from me?</summary>
+              <p>A description of the idea, who it is for, and how you want to get paid. Bella can walk you through it on the call.</p>
+            </details>
+            <details>
+              <summary>What do the offers cost?</summary>
+              <p>Fast Build is $1,500, one-time, and is live in about a week. One price. No revenue share. You keep 100%. Care Plan is $149/mo and includes the caretaker bot, hosting, fixes, and a monthly polish pass. Both check out on Stripe. You can still call Bella first.</p>
+            </details>
+            <details>
+              <summary>Does this website store my idea?</summary>
+              <p>No. This page does not store the idea. The intake form opens an email to jeremy@dojoreceptionist.com with your answers filled in. You can also share the idea by phone.</p>
+            </details>
+            <details>
+              <summary>What does the Care Plan cover?</summary>
+              <p>$149/mo after launch. The Care Plan includes the caretaker bot, plus hosting, fixes, and a monthly polish pass with a changelog. Start it on the Care Plan checkout, or call Bella if you want it added to a build.</p>
+            </details>
+            <details>
+              <summary>What does the caretaker bot do?</summary>
+              <p>Each TheoryCraft app ships with its own caretaker bot. It watches errors and uptime, fixes bugs through tested pull requests, and does a monthly polish pass with a changelog. The owner approves anything that touches money or data. It does not guarantee zero bugs, and it does not promise customers or income.</p>
+            </details>
+            <details>
+              <summary>Who is behind TheoryCraft?</summary>
+              <p>TheoryCraft is a done-for-you AI app factory by Dojo Studios LLC in Veneta, Oregon.</p>
+            </details>
+            <details>
+              <summary>Do you guarantee customers or income?</summary>
+              <p>No. We deliver the product, the launch work, and payments. Results depend on the offer, the market, and the work after launch.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="close reveal">
+        <div class="wrap close-inner">
+          <p class="eyebrow">Start with the idea</p>
+          <h2>Call Bella. Describe it once.</h2>
+          <p>She takes the idea by phone. You can also send it on the intake page. We write the spec, then build, test, and launch.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:+15418330643">Call Bella</a>
+            <a class="btn btn-ghost" href="intake/">Describe your idea</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="footer-brand">TheoryCraft</p>
+          <p>A done-for-you AI app factory by Dojo Studios LLC.</p>
+          <p>Veneta, Oregon</p>
+        </div>
+        <div>
+          <p class="footer-label">Talk to Bella</p>
+          <a href="tel:+15418330643">541-833-0643</a>
+          <a href="mailto:jeremy@dojoreceptionist.com?subject=TheoryCraft%20idea">jeremy@dojoreceptionist.com</a>
+        </div>
+        <div>
+          <p class="footer-label">On this page</p>
+          <a href="intake/">Describe your idea</a>
+          <a href="#caretaker">Caretaker bot</a>
+          <a href="#work">Built by TheoryCraft</a>
+          <a href="#offers">Offers</a>
+          <a href="terms/">Terms</a>
+        </div>
+      </div>
+      <div class="wrap footer-base">
+        <p>© 2026 Dojo Studios LLC. All rights reserved.</p>
+        <p>The intake form opens an email. This page does not store the idea.</p>
+      </div>
+    </footer>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>

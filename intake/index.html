@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Describe your idea — TheoryCraft</title>
+    <meta name="description" content="Describe your business idea to TheoryCraft. The form opens an email with your answers filled in." />
+    <meta name="theme-color" content="#070b16" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="../favicon.png" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../" aria-label="TheoryCraft home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 3.5 27 10v12L16 28.5 5 22V10L16 3.5Z" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M16 3.5v25M5 10l11 6.5L27 10" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7" />
+          </svg>
+          <span>TheoryCraft</span>
+        </a>
+        <a class="btn btn-primary header-cta" href="tel:+15418330643">Call Bella</a>
+      </div>
+    </header>
+
+    <main id="main" class="page-main">
+      <div class="wrap form-wrap">
+        <p class="eyebrow">Intake</p>
+        <h1>Describe your idea.</h1>
+        <p class="lede">Tell us the business, who it is for, and how you want to get paid. This form opens an email to <a href="mailto:jeremy@dojoreceptionist.com?subject=TheoryCraft%20idea">jeremy@dojoreceptionist.com</a> with your answers filled in. Nothing is stored on this page. You can also call Bella at <a href="tel:+15418330643">541-833-0643</a>.</p>
+
+        <form id="intake-form" class="stack-form" novalidate>
+          <label>Business name
+            <input name="business_name" maxlength="120" required autocomplete="organization" />
+          </label>
+          <label>The idea
+            <textarea name="idea" minlength="20" maxlength="4000" required rows="5" placeholder="What should the app or site do?"></textarea>
+          </label>
+          <label>Target customers
+            <textarea name="target_customers" maxlength="1000" required rows="3"></textarea>
+          </label>
+          <label>How the business gets paid
+            <select name="revenue_model" required>
+              <option value="">Choose one</option>
+              <option value="One-time sales">One-time sales</option>
+              <option value="Subscriptions">Subscriptions</option>
+              <option value="Bookings and deposits">Bookings and deposits</option>
+              <option value="Leads">Leads</option>
+              <option value="Ads or sponsors">Ads or sponsors</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>Your email
+            <input name="contact_email" type="email" required autocomplete="email" />
+          </label>
+          <p id="intake-status" class="form-status" role="status"></p>
+          <button class="btn btn-primary" type="submit">Email the idea</button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-base">
+        <p>Questions? Call Bella at <a href="tel:+15418330643">541-833-0643</a>.</p>
+        <p><a href="../">Home</a> · <a href="../terms/">Terms</a></p>
+        <p>© 2026 Dojo Studios LLC. Veneta, Oregon.</p>
+      </div>
+    </footer>
+    <script src="intake.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TheoryCraft">
+  <rect width="64" height="64" rx="14" fill="#070b16"/>
+  <path d="M32 10 52 21.5v21L32 54 12 42.5v-21L32 10Z" fill="#10182c" stroke="#9ad8f5" stroke-width="1.6"/>
+  <path d="M32 10v44M12 21.5 32 33l20-11.5" fill="none" stroke="#8b7cff" stroke-width="1.4"/>
+  <path d="M32 33v21" fill="none" stroke="#d4f1ff" stroke-width="1.2" opacity=".85"/>
+</svg>

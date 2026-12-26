@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book a visit</title>
+    <meta name="description" content="Static booking and deposit demo. Checkout stays disabled, so nothing is charged." />
+    <meta name="theme-color" content="#070b16" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="booking.css" />
+  </head>
+  <body class="booking-body">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./" id="booking-brand">Booking</a>
+        <a class="btn btn-primary header-cta" href="tel:+15418330643">Call Bella</a>
+      </div>
+    </header>
+    <main id="main" class="page-main">
+      <div class="wrap form-wrap">
+        <p class="eyebrow">Demo · booking and deposit</p>
+        <p><a href="../">Back to TheoryCraft</a></p>
+        <h1 id="booking-name">Northline Appliance Repair</h1>
+        <p class="lede" id="booking-pitch">Same-week repair visits for washers, dryers, and refrigerators. Pick a time and hold it with a deposit.</p>
+        <p class="checkout-note" id="deposit-line">Deposit to hold the time: $40. Checkout stays disabled, so nothing is charged.</p>
+        <div id="service-list" class="service-list"></div>
+
+        <form id="booking-form" class="stack-form">
+          <label>Name
+            <input name="customer_name" maxlength="120" required autocomplete="name" />
+          </label>
+          <label>Phone or email
+            <input name="contact" maxlength="120" required />
+          </label>
+          <label>Service
+            <select name="service_id" id="service-id" required></select>
+          </label>
+          <label>Date
+            <input name="date" id="booking-date" type="date" required />
+          </label>
+          <label>Time
+            <select name="slot_start" id="slot-start" required></select>
+          </label>
+          <p class="checkout-note" id="checkout-note">This static demo does not save the booking. Deposit checkout stays disabled. No live charges.</p>
+          <button class="btn btn-ghost" id="checkout-button" type="button" disabled>Pay deposit — Checkout disabled</button>
+          <p id="booking-status" class="form-status" role="status"></p>
+          <button class="btn btn-primary" type="submit">Hold this time</button>
+        </form>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-base">
+        <p>Questions? Call Bella at <a href="tel:+15418330643">541-833-0643</a>.</p>
+      </div>
+    </footer>
+    <script src="booking.js" defer></script>
+  </body>
+</html>
