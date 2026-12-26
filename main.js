@@ -1,131 +1,75 @@
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var reveals = document.querySelectorAll(".reveal");
-
-  if (!reduce && "IntersectionObserver" in window) {
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }
-    );
-    reveals.forEach(function (el) {
-      observer.observe(el);
-    });
-  } else {
-    reveals.forEach(function (el) {
-      el.classList.add("is-in");
-    });
-  }
-
-  var visual = document.getElementById("hero-visual");
-  var canvas = document.getElementById("field");
+  var box = document.getElementById("black-box");
+  var canvas = document.getElementById("spectrum");
   var audio = document.getElementById("theme-audio");
   var playBtn = document.getElementById("theme-play");
   var muteBtn = document.getElementById("theme-mute");
-
-  var particles = [];
-  var canvasRunning = false;
-  var canvasRaf = 0;
-  var width = 0;
-  var height = 0;
-  var ctx = canvas ? canvas.getContext("2d", { alpha: true }) : null;
-  var level = 0;
+  var video = document.getElementById("story-video");
+  var ctx = canvas ? canvas.getContext("2d") : null;
 
   var audioCtx = null;
   var analyser = null;
   var freq = null;
-  var pulseRaf = 0;
+  var raf = 0;
+  var level = 0;
+  var spin = 0;
+
+  if (video) {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    var playVideo = video.play();
+    if (playVideo && playVideo.catch) playVideo.catch(function () {});
+  }
 
   function setLevel(next) {
     level = next;
-    if (visual) visual.style.setProperty("--level", next.toFixed(3));
+    if (box) box.style.setProperty("--level", next.toFixed(3));
   }
 
-  function resize() {
-    if (!canvas || !ctx) return;
-    var rect = canvas.getBoundingClientRect();
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    width = Math.max(1, Math.floor(rect.width));
-    height = Math.max(1, Math.floor(rect.height));
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function seed() {
-    var count = width < 500 ? 28 : 46;
-    particles = [];
-    for (var i = 0; i < count; i += 1) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 1.3 + 0.3,
-        vx: (Math.random() - 0.5) * 0.18,
-        vy: (Math.random() - 0.5) * 0.18,
-        a: Math.random() * 0.45 + 0.15,
-        ice: Math.random() > 0.45,
-      });
+  function drawBars(values) {
+    if (!ctx || !canvas) return;
+    var w = canvas.width;
+    var h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    var bars = 18;
+    var gap = 3;
+    var bw = (w - gap * (bars - 1)) / bars;
+    for (var i = 0; i < bars; i += 1) {
+      var sample = values ? values[i + 1] / 255 : 0.08;
+      var bh = Math.max(3, sample * h);
+      var x = i * (bw + gap);
+      ctx.fillStyle = i % 2 ? "rgba(45, 212, 191, 0.95)" : "rgba(139, 124, 255, 0.95)";
+      ctx.fillRect(x, h - bh, bw, bh);
     }
   }
 
-  function drawCanvas() {
-    if (!canvasRunning || !ctx) return;
-    ctx.clearRect(0, 0, width, height);
-    var boost = 1 + level * 1.4;
-    for (var i = 0; i < particles.length; i += 1) {
-      var p = particles[i];
-      p.x += p.vx * boost;
-      p.y += p.vy * boost;
-      if (p.x < 0) p.x = width;
-      if (p.x > width) p.x = 0;
-      if (p.y < 0) p.y = height;
-      if (p.y > height) p.y = 0;
-      ctx.beginPath();
-      ctx.fillStyle = p.ice
-        ? "rgba(154, 216, 245," + Math.min(0.9, p.a * boost) + ")"
-        : "rgba(139, 124, 255," + Math.min(0.9, p.a * boost) + ")";
-      ctx.arc(p.x, p.y, p.r + level * 0.8, 0, Math.PI * 2);
-      ctx.fill();
+  function settle() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    setLevel(0);
+    if (box) box.classList.remove("is-live");
+    drawBars(null);
+  }
+
+  function tick() {
+    if (!analyser || !audio || audio.paused) {
+      settle();
+      return;
     }
-    canvasRaf = window.requestAnimationFrame(drawCanvas);
-  }
-
-  function startCanvas() {
-    if (!ctx || reduce || canvasRunning) return;
-    canvasRunning = true;
-    canvasRaf = window.requestAnimationFrame(drawCanvas);
-  }
-
-  function stopCanvas() {
-    canvasRunning = false;
-    if (canvasRaf) window.cancelAnimationFrame(canvasRaf);
-  }
-
-  if (ctx && !reduce) {
-    resize();
-    seed();
-    if ("IntersectionObserver" in window) {
-      var vis = new IntersectionObserver(
-        function (entries) {
-          if (entries[0] && entries[0].isIntersecting && !document.hidden) startCanvas();
-          else stopCanvas();
-        },
-        { threshold: 0.05 }
-      );
-      vis.observe(canvas);
-    } else {
-      startCanvas();
+    analyser.getByteFrequencyData(freq);
+    var sum = 0;
+    var n = Math.min(16, freq.length);
+    for (var i = 0; i < n; i += 1) sum += freq[i];
+    var next = Math.min(1, sum / (n * 170));
+    setLevel(reduce ? level * 0.85 + next * 0.08 : level * 0.62 + next * 0.38);
+    if (!reduce) {
+      spin = (spin + 1.6 + level * 2.4) % 360;
+      if (box) box.style.setProperty("--spin", spin + "deg");
     }
-    window.addEventListener("resize", function () {
-      resize();
-      seed();
-    });
+    drawBars(freq);
+    raf = requestAnimationFrame(tick);
   }
 
   function ensureGraph() {
@@ -135,32 +79,11 @@
     audioCtx = new Ctx();
     var source = audioCtx.createMediaElementSource(audio);
     analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 128;
-    analyser.smoothingTimeConstant = 0.72;
+    analyser.fftSize = 64;
+    analyser.smoothingTimeConstant = 0.78;
     source.connect(analyser);
     analyser.connect(audioCtx.destination);
     freq = new Uint8Array(analyser.frequencyBinCount);
-  }
-
-  function pulse() {
-    if (!analyser || !audio || audio.paused) {
-      setLevel(0);
-      if (visual) visual.classList.remove("is-live");
-      pulseRaf = 0;
-      return;
-    }
-    analyser.getByteFrequencyData(freq);
-    var sum = 0;
-    var n = Math.min(12, freq.length);
-    for (var i = 0; i < n; i += 1) sum += freq[i];
-    var next = Math.min(1, sum / (n * 180));
-    setLevel(level * 0.65 + next * 0.35);
-    pulseRaf = window.requestAnimationFrame(pulse);
-  }
-
-  function startPulse() {
-    if (visual) visual.classList.add("is-live");
-    if (!pulseRaf) pulseRaf = window.requestAnimationFrame(pulse);
   }
 
   function syncButtons() {
@@ -174,6 +97,8 @@
     muteBtn.setAttribute("aria-label", audio.muted ? "Unmute theme" : "Mute theme");
   }
 
+  drawBars(null);
+
   if (audio && playBtn && muteBtn) {
     audio.autoplay = false;
     playBtn.addEventListener("click", function () {
@@ -181,40 +106,28 @@
       if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
       if (audio.paused) {
         var playPromise = audio.play();
-        if (playPromise && playPromise.catch) {
-          playPromise.catch(function () {
-            syncButtons();
-          });
-        }
+        if (playPromise && playPromise.catch) playPromise.catch(syncButtons);
       } else {
         audio.pause();
       }
     });
-
     muteBtn.addEventListener("click", function () {
       audio.muted = !audio.muted;
       syncButtons();
     });
-
     audio.addEventListener("play", function () {
       syncButtons();
-      startPulse();
+      if (box) box.classList.add("is-live");
+      if (!raf) raf = requestAnimationFrame(tick);
     });
     audio.addEventListener("pause", function () {
       syncButtons();
-      setLevel(0);
-      if (visual) visual.classList.remove("is-live");
+      settle();
     });
     audio.addEventListener("ended", function () {
       syncButtons();
-      setLevel(0);
-      if (visual) visual.classList.remove("is-live");
+      settle();
     });
     syncButtons();
   }
-
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) stopCanvas();
-    else if (!reduce) startCanvas();
-  });
 })();
