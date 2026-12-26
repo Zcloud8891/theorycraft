@@ -16,12 +16,16 @@
   var raf = 0;
   var level = 0;
   var spin = 0;
-  var emitTimer = 0;
-  var emitClear = 0;
+  var emitRaf = 0;
   var emitIndex = 0;
+  var emitLive = [];
+  var emitLast = 0;
+  var emitNext = 0;
+  var emitSpread = 120;
+  var emitNarrow = false;
   var chips = [
     { kind: "icon", text: "TH" },
-    { kind: "phone", text: "" },
+    { kind: "handset", text: "" },
     { kind: "receipt", text: "Paid" },
     { kind: "live", text: "LIVE" },
     { kind: "sprite", text: "" },
@@ -30,57 +34,99 @@
   ];
 
   function clearChips() {
+    emitLive = [];
     if (!emitLayer) return;
     emitLayer.textContent = "";
   }
 
-  function spawnChip() {
+  function easeOutExpo(t) {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    return 1 - Math.pow(2, -10 * t);
+  }
+
+  function easeInOut(t) {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function spawnChip(now) {
     if (!emitLayer || reduce || !box || !box.classList.contains("is-live")) return;
+    if (emitLive.length >= 4) return;
     var spec = chips[emitIndex % chips.length];
     emitIndex += 1;
     var chip = document.createElement("span");
     chip.className = "emit-chip " + spec.kind;
     chip.textContent = spec.text;
     var side = emitIndex % 2 === 0 ? 1 : -1;
-    var spread = 132 + (emitIndex % 4) * 18;
-    chip.style.setProperty("--x1", side * 8 + "px");
-    chip.style.setProperty("--y1", "-126px");
-    chip.style.setProperty("--x2", side * spread + "px");
-    chip.style.setProperty("--y2", (-54 - (emitIndex % 3) * 10) + "px");
-    chip.style.setProperty("--x3", side * (spread + 36) + "px");
-    chip.style.setProperty("--y3", (8 + (emitIndex % 3) * 12) + "px");
-    chip.style.setProperty("--x4", side * (spread - 18) + "px");
-    chip.style.setProperty("--y4", (64 + (emitIndex % 2) * 12) + "px");
-    chip.style.setProperty("--x5", side * (spread - 72) + "px");
-    chip.style.setProperty("--y5", (28 + (emitIndex % 3) * 10) + "px");
-    chip.style.setProperty("--dur", (5.6 + (emitIndex % 3) * 0.35) + "s");
+    var lane = emitIndex % 3;
+    var narrow = emitNarrow;
+    chip.style.top = narrow ? "48%" : "52%";
     emitLayer.appendChild(chip);
-    window.setTimeout(function () {
-      if (chip.parentNode) chip.parentNode.removeChild(chip);
-    }, 5800);
+    emitLive.push({
+      el: chip,
+      born: now,
+      dur: 5200 + lane * 240,
+      side: side,
+      spread: (narrow ? 54 : 108) + lane * (narrow ? 14 : 22),
+      startY: narrow ? 16 : 28,
+      peakY: narrow ? -34 : -86,
+      fall: narrow ? 8 : 16
+    });
+  }
+
+  function paintChip(item, now) {
+    var t = (now - item.born) / item.dur;
+    if (t >= 1) {
+      if (item.el.parentNode) item.el.parentNode.removeChild(item.el);
+      return false;
+    }
+    var rise = easeOutExpo(Math.min(1, t / 0.2));
+    var drift = easeInOut(Math.max(0, (t - 0.16) / 0.84));
+    var x = item.side * (8 * rise + item.spread * drift);
+    var y = item.startY + (item.peakY - item.startY) * rise + item.fall * drift;
+    var scale = 0.22 + 0.78 * rise - drift * 0.2;
+    var opacity = t < 0.14 ? easeOutExpo(t / 0.14) : t > 0.74 ? 1 - easeInOut((t - 0.74) / 0.26) : 0.94;
+    item.el.style.opacity = opacity.toFixed(3);
+    item.el.style.transform = "translate3d(calc(-50% + " + x.toFixed(2) + "px), calc(-50% + " + y.toFixed(2) + "px), 0) scale(" + scale.toFixed(3) + ")";
+    return true;
+  }
+
+  function emitFrame(now) {
+    if (!emitLast) emitLast = now;
+    if (now >= emitNext) {
+      spawnChip(now);
+      emitNext = now + 1180;
+    }
+    var kept = [];
+    for (var i = 0; i < emitLive.length; i += 1) {
+      if (paintChip(emitLive[i], now)) kept.push(emitLive[i]);
+    }
+    emitLive = kept;
+    if (box && box.classList.contains("is-live") && !reduce) {
+      emitRaf = window.requestAnimationFrame(emitFrame);
+    } else {
+      emitRaf = 0;
+    }
   }
 
   function startEmit() {
-    if (reduce || emitTimer) return;
-    if (emitClear) {
-      window.clearTimeout(emitClear);
-      emitClear = 0;
-      clearChips();
+    if (reduce || emitRaf) return;
+    if (emitLayer) {
+      var layerW = emitLayer.clientWidth || 320;
+      emitSpread = Math.max(72, Math.min(150, layerW * 0.28));
+      emitNarrow = layerW < 420;
     }
-    spawnChip();
-    emitTimer = window.setInterval(spawnChip, 680);
+    emitLast = 0;
+    emitNext = 0;
+    emitRaf = window.requestAnimationFrame(emitFrame);
   }
 
   function stopEmit() {
-    if (emitTimer) window.clearInterval(emitTimer);
-    emitTimer = 0;
-    if (!emitLayer) return;
-    var nodes = emitLayer.querySelectorAll(".emit-chip");
-    for (var i = 0; i < nodes.length; i += 1) nodes[i].style.opacity = "0";
-    emitClear = window.setTimeout(function () {
-      emitClear = 0;
-      clearChips();
-    }, 420);
+    if (emitRaf) window.cancelAnimationFrame(emitRaf);
+    emitRaf = 0;
+    clearChips();
   }
 
   if (video) {
@@ -162,7 +208,7 @@
       spin = (spin + 1.6 + level * 2.4) % 360;
       if (box) box.style.setProperty("--spin", spin + "deg");
     }
-    drawBars(freq);
+    if (canvas && canvas.offsetWidth) drawBars(freq);
     raf = requestAnimationFrame(tick);
   }
 
