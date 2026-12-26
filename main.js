@@ -1,6 +1,7 @@
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var box = document.getElementById("black-box");
+  var emitLayer = document.getElementById("emit-layer");
   var canvas = document.getElementById("spectrum");
   var audio = document.getElementById("theme-audio");
   var playBtn = document.getElementById("theme-play");
@@ -15,6 +16,72 @@
   var raf = 0;
   var level = 0;
   var spin = 0;
+  var emitTimer = 0;
+  var emitClear = 0;
+  var emitIndex = 0;
+  var chips = [
+    { kind: "icon", text: "TH" },
+    { kind: "phone", text: "" },
+    { kind: "receipt", text: "Paid" },
+    { kind: "live", text: "LIVE" },
+    { kind: "sprite", text: "" },
+    { kind: "icon", text: "TK" },
+    { kind: "icon", text: "SC" }
+  ];
+
+  function clearChips() {
+    if (!emitLayer) return;
+    emitLayer.textContent = "";
+  }
+
+  function spawnChip() {
+    if (!emitLayer || reduce || !box || !box.classList.contains("is-live")) return;
+    var spec = chips[emitIndex % chips.length];
+    emitIndex += 1;
+    var chip = document.createElement("span");
+    chip.className = "emit-chip " + spec.kind;
+    chip.textContent = spec.text;
+    var side = emitIndex % 2 === 0 ? 1 : -1;
+    var spread = 132 + (emitIndex % 4) * 18;
+    chip.style.setProperty("--x1", side * 8 + "px");
+    chip.style.setProperty("--y1", "-126px");
+    chip.style.setProperty("--x2", side * spread + "px");
+    chip.style.setProperty("--y2", (-54 - (emitIndex % 3) * 10) + "px");
+    chip.style.setProperty("--x3", side * (spread + 36) + "px");
+    chip.style.setProperty("--y3", (8 + (emitIndex % 3) * 12) + "px");
+    chip.style.setProperty("--x4", side * (spread - 18) + "px");
+    chip.style.setProperty("--y4", (64 + (emitIndex % 2) * 12) + "px");
+    chip.style.setProperty("--x5", side * (spread - 72) + "px");
+    chip.style.setProperty("--y5", (28 + (emitIndex % 3) * 10) + "px");
+    chip.style.setProperty("--dur", (5.6 + (emitIndex % 3) * 0.35) + "s");
+    emitLayer.appendChild(chip);
+    window.setTimeout(function () {
+      if (chip.parentNode) chip.parentNode.removeChild(chip);
+    }, 5800);
+  }
+
+  function startEmit() {
+    if (reduce || emitTimer) return;
+    if (emitClear) {
+      window.clearTimeout(emitClear);
+      emitClear = 0;
+      clearChips();
+    }
+    spawnChip();
+    emitTimer = window.setInterval(spawnChip, 680);
+  }
+
+  function stopEmit() {
+    if (emitTimer) window.clearInterval(emitTimer);
+    emitTimer = 0;
+    if (!emitLayer) return;
+    var nodes = emitLayer.querySelectorAll(".emit-chip");
+    for (var i = 0; i < nodes.length; i += 1) nodes[i].style.opacity = "0";
+    emitClear = window.setTimeout(function () {
+      emitClear = 0;
+      clearChips();
+    }, 420);
+  }
 
   if (video) {
     video.muted = true;
@@ -76,6 +143,7 @@
     raf = 0;
     setLevel(0);
     if (box) box.classList.remove("is-live");
+    stopEmit();
     drawBars(null);
   }
 
@@ -148,6 +216,7 @@
     audio.addEventListener("play", function () {
       syncButtons();
       if (box) box.classList.add("is-live");
+      startEmit();
       if (!raf) raf = requestAnimationFrame(tick);
     });
     audio.addEventListener("pause", function () {
@@ -160,4 +229,33 @@
     });
     syncButtons();
   }
+
+  function compactBellaLauncher() {
+    var widget = document.querySelector("elevenlabs-convai");
+    if (!widget || !widget.shadowRoot) return false;
+    if (!widget.shadowRoot.getElementById("bella-compact")) {
+      var style = document.createElement("style");
+      style.id = "bella-compact";
+      style.textContent = "@media (max-width: 767px){.launcher button[aria-label='Start a call'] span{display:none!important}.launcher button[aria-label='Start a call']{width:2.25rem!important;min-width:2.25rem!important;padding-left:0!important;padding-right:0!important}}";
+      widget.shadowRoot.appendChild(style);
+    }
+    var open = !!widget.shadowRoot.querySelector(".launcher");
+    document.body.classList.toggle("bella-open", open);
+    return true;
+  }
+
+  function bindBella() {
+    var widget = document.querySelector("elevenlabs-convai");
+    if (!widget || !widget.shadowRoot || widget.getAttribute("data-bella-bound")) return false;
+    widget.setAttribute("data-bella-bound", "1");
+    compactBellaLauncher();
+    new MutationObserver(compactBellaLauncher).observe(widget.shadowRoot, { childList: true, subtree: true });
+    return true;
+  }
+
+  var bellaTries = 0;
+  var bellaTimer = window.setInterval(function () {
+    bellaTries += 1;
+    if (bindBella() || bellaTries > 80) window.clearInterval(bellaTimer);
+  }, 125);
 })();
