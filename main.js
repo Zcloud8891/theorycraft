@@ -6,6 +6,7 @@
   var playBtn = document.getElementById("theme-play");
   var muteBtn = document.getElementById("theme-mute");
   var video = document.getElementById("story-video");
+  var soundBtn = document.getElementById("story-sound");
   var ctx = canvas ? canvas.getContext("2d") : null;
 
   var audioCtx = null;
@@ -19,8 +20,33 @@
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
-    var playVideo = video.play();
-    if (playVideo && playVideo.catch) playVideo.catch(function () {});
+    video.loop = true;
+    if (reduce) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    } else {
+      var playVideo = video.play();
+      if (playVideo && playVideo.catch) playVideo.catch(function () {});
+    }
+  }
+
+  function syncSoundButton() {
+    if (!soundBtn || !video) return;
+    var on = !video.muted;
+    soundBtn.textContent = on ? "Sound on" : "Tap for sound";
+    soundBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    soundBtn.setAttribute("aria-label", on ? "Mute launch film" : "Play launch film with sound");
+  }
+
+  if (soundBtn && video && !reduce) {
+    soundBtn.addEventListener("click", function () {
+      video.muted = !video.muted;
+      if (!video.muted && audio && !audio.paused) audio.pause();
+      var playPromise = video.play();
+      if (playPromise && playPromise.catch) playPromise.catch(function () {});
+      syncSoundButton();
+    });
+    syncSoundButton();
   }
 
   function setLevel(next) {
@@ -105,6 +131,10 @@
       ensureGraph();
       if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
       if (audio.paused) {
+        if (video && !video.muted) {
+          video.muted = true;
+          syncSoundButton();
+        }
         var playPromise = audio.play();
         if (playPromise && playPromise.catch) playPromise.catch(syncButtons);
       } else {
