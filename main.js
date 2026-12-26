@@ -1,7 +1,14 @@
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var box = document.getElementById("black-box");
-  var emitLayer = document.getElementById("emit-layer");
+  var stage = document.getElementById("stage");
+  var starfield = document.getElementById("starfield");
+  var commercial = document.getElementById("commercial");
+  var kindEl = document.getElementById("commercial-kind");
+  var nameEl = document.getElementById("commercial-name");
+  var lineEl = document.getElementById("commercial-line");
+  var uiEl = document.getElementById("commercial-ui");
+  var rail = document.getElementById("name-rail");
   var canvas = document.getElementById("spectrum");
   var audio = document.getElementById("theme-audio");
   var playBtn = document.getElementById("theme-play");
@@ -10,34 +17,68 @@
   var soundBtn = document.getElementById("story-sound");
   var ctx = canvas ? canvas.getContext("2d") : null;
 
+  var products = [
+    {
+      id: "texthired",
+      name: "TextHired",
+      kind: "text-to-apply hiring",
+      line: "A flyer goes up. The right person writes back.",
+      ui: '<div class="ui-pad spot-hire"><p class="ui-title">Hire from a text.</p><p class="ui-note">Front desk, weekday mornings.</p><div class="ui-bubble">I can start Monday. Three years on a busy desk.</div><div class="ui-card">Maya Chen is ready.</div><div class="ui-btn">Invite to interview</div><i class="ui-tap" aria-hidden="true"></i></div>'
+    },
+    {
+      id: "tollkeep",
+      name: "Tollkeep",
+      kind: "a booking and billing calendar",
+      line: "Every bill finds its day, and stays there.",
+      ui: '<div class="ui-pad spot-cal"><p class="ui-title">December</p><div class="ui-cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div><div class="ui-bill">Studio rent, $1,240, due today.</div><div class="ui-bill late">Domain renewal, booked for the 18th.</div><i class="ui-tap" aria-hidden="true"></i></div>'
+    },
+    {
+      id: "shy",
+      name: "Shy & Co",
+      kind: "a newborn care site",
+      line: "A quiet place for care to begin.",
+      ui: '<div class="ui-scroll spot-care"><div class="ui-pad"><p class="ui-title">Care that arrives quietly.</p><p class="ui-note">A calm first season, written down.</p><div class="ui-card">Night care, day support, a written plan.</div><div class="ui-btn">Book a consultation</div><i class="ui-tap" aria-hidden="true"></i></div></div>'
+    },
+    {
+      id: "forge",
+      name: "Forge the Mark",
+      kind: "a browser game",
+      line: "A card is dealt. The next mark is yours.",
+      ui: '<div class="ui-pad spot-forge"><p class="ui-title">A card is dealt.</p><div class="forge-mini" aria-hidden="true"><b>Forge the Mark</b><i></i></div><p class="ui-note">The next mark is yours.</p></div>'
+    },
+    {
+      id: "paid",
+      name: "Paid",
+      kind: "the Fast Build receipt",
+      line: "The price is the price. The receipt says so.",
+      ui: '<div class="ui-receipt spot-paid"><p class="ui-note">Receipt</p><p class="ui-price">$1,500</p><p class="ui-note">TheoryCraft Fast Build</p><div class="ui-card">Payment received</div></div>'
+    },
+    {
+      id: "live",
+      name: "Live",
+      kind: "the finished app, up and reachable",
+      line: "The work leaves the box already standing.",
+      ui: '<div class="ui-dark spot-live"><p class="ui-title">The finished app</p><div class="ui-card">Plan approved</div><div class="ui-card late">Build finished</div><div class="ui-card later">Your app is up.</div></div>'
+    },
+    {
+      id: "bella",
+      name: "Call Bella",
+      kind: "an AI receptionist",
+      line: "The phone rings. Someone capable answers.",
+      ui: '<div class="ui-dark spot-bella"><p class="ui-note">Incoming call</p><p class="ui-title">Call Bella</p><p class="ui-note">541-833-0643</p><div class="ui-card">Bella answered. The caller is heard.</div></div>'
+    }
+  ];
+
   var audioCtx = null;
   var analyser = null;
   var freq = null;
   var raf = 0;
   var level = 0;
-  var spin = 0;
-  var emitRaf = 0;
-  var emitIndex = 0;
-  var emitLive = [];
-  var emitLast = 0;
-  var emitNext = 0;
-  var emitSpread = 120;
-  var emitNarrow = false;
-  var chips = [
-    { kind: "icon", text: "TH" },
-    { kind: "handset", text: "" },
-    { kind: "receipt", text: "Paid" },
-    { kind: "live", text: "LIVE" },
-    { kind: "sprite", text: "" },
-    { kind: "icon", text: "TK" },
-    { kind: "icon", text: "SC" }
-  ];
-
-  function clearChips() {
-    emitLive = [];
-    if (!emitLayer) return;
-    emitLayer.textContent = "";
-  }
+  var heroRaf = 0;
+  var heroStart = 0;
+  var shown = -1;
+  var cycle = 6200;
+  var scrollTick = 0;
 
   function easeOutExpo(t) {
     if (t <= 0) return 0;
@@ -45,91 +86,127 @@
     return 1 - Math.pow(2, -10 * t);
   }
 
-  function easeInOut(t) {
-    if (t <= 0) return 0;
-    if (t >= 1) return 1;
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function paintStars() {
+    if (!starfield) return;
+    var html = "";
+    for (var i = 0; i < 18; i += 1) {
+      var x = 6 + ((i * 17) % 88);
+      var y = 8 + ((i * 29) % 78);
+      html += '<span class="star" style="left:' + x + '%;top:' + y + '%;animation-delay:' + (i * 0.18).toFixed(2) + 's"></span>';
+    }
+    starfield.innerHTML = html;
   }
 
-  function spawnChip(now) {
-    if (!emitLayer || reduce || !box || !box.classList.contains("is-live")) return;
-    if (emitLive.length >= 4) return;
-    var spec = chips[emitIndex % chips.length];
-    emitIndex += 1;
-    var chip = document.createElement("span");
-    chip.className = "emit-chip " + spec.kind;
-    chip.textContent = spec.text;
-    var side = emitIndex % 2 === 0 ? 1 : -1;
-    var lane = emitIndex % 3;
-    var narrow = emitNarrow;
-    chip.style.top = narrow ? "48%" : "52%";
-    emitLayer.appendChild(chip);
-    emitLive.push({
-      el: chip,
-      born: now,
-      dur: 5200 + lane * 240,
-      side: side,
-      spread: (narrow ? 54 : 108) + lane * (narrow ? 14 : 22),
-      startY: narrow ? 16 : 28,
-      peakY: narrow ? -34 : -86,
-      fall: narrow ? 8 : 16
+  function showProduct(index) {
+    var product = products[index];
+    if (!product || !commercial) return;
+    kindEl.textContent = product.kind;
+    nameEl.textContent = product.name;
+    lineEl.textContent = product.line;
+    uiEl.innerHTML = product.ui;
+    commercial.classList.remove("is-playing");
+    window.requestAnimationFrame(function () {
+      commercial.classList.add("is-playing");
     });
-  }
-
-  function paintChip(item, now) {
-    var t = (now - item.born) / item.dur;
-    if (t >= 1) {
-      if (item.el.parentNode) item.el.parentNode.removeChild(item.el);
-      return false;
-    }
-    var rise = easeOutExpo(Math.min(1, t / 0.2));
-    var drift = easeInOut(Math.max(0, (t - 0.16) / 0.84));
-    var x = item.side * (8 * rise + item.spread * drift);
-    var y = item.startY + (item.peakY - item.startY) * rise + item.fall * drift;
-    var scale = 0.22 + 0.78 * rise - drift * 0.2;
-    var opacity = t < 0.14 ? easeOutExpo(t / 0.14) : t > 0.74 ? 1 - easeInOut((t - 0.74) / 0.26) : 0.94;
-    item.el.style.opacity = opacity.toFixed(3);
-    item.el.style.transform = "translate3d(calc(-50% + " + x.toFixed(2) + "px), calc(-50% + " + y.toFixed(2) + "px), 0) scale(" + scale.toFixed(3) + ")";
-    return true;
-  }
-
-  function emitFrame(now) {
-    if (!emitLast) emitLast = now;
-    if (now >= emitNext) {
-      spawnChip(now);
-      emitNext = now + 1180;
-    }
-    var kept = [];
-    for (var i = 0; i < emitLive.length; i += 1) {
-      if (paintChip(emitLive[i], now)) kept.push(emitLive[i]);
-    }
-    emitLive = kept;
-    if (box && box.classList.contains("is-live") && !reduce) {
-      emitRaf = window.requestAnimationFrame(emitFrame);
-    } else {
-      emitRaf = 0;
+    if (commercial) commercial.setAttribute("data-product", product.id);
+    if (rail) {
+      var items = rail.querySelectorAll("button");
+      for (var i = 0; i < items.length; i += 1) {
+        var current = items[i].getAttribute("data-product") === product.id;
+        items[i].classList.toggle("is-current", current);
+        items[i].setAttribute("aria-pressed", current ? "true" : "false");
+      }
     }
   }
 
-  function startEmit() {
-    if (reduce || emitRaf) return;
-    if (emitLayer) {
-      var layerW = emitLayer.clientWidth || 320;
-      emitSpread = Math.max(72, Math.min(150, layerW * 0.28));
-      emitNarrow = layerW < 420;
+  function heroFrame(now) {
+    if (!heroStart) heroStart = now;
+    var elapsed = now - heroStart;
+    var index = Math.floor(elapsed / cycle) % products.length;
+    var local = (elapsed % cycle) / cycle;
+    if (index !== shown) {
+      shown = index;
+      showProduct(index);
     }
-    emitLast = 0;
-    emitNext = 0;
-    emitRaf = window.requestAnimationFrame(emitFrame);
+    var rise = easeOutExpo(Math.min(1, local / 0.14));
+    var settle = local > 0.9 ? easeOutExpo((local - 0.9) / 0.1) : 0;
+    var y = (1 - rise) * 46 - settle * 16;
+    var scale = 0.78 + rise * 0.22 - settle * 0.08;
+    var opacity = local < 0.1 ? rise : local > 0.92 ? 1 - settle * 0.35 : 1;
+    if (commercial) {
+      commercial.style.opacity = opacity.toFixed(3);
+      commercial.style.transform = "translate3d(0, " + y.toFixed(2) + "px, 0) scale(" + scale.toFixed(3) + ")";
+    }
+    if (box) {
+      var open = 0.35 + rise * 0.65;
+      box.style.transform = "translate3d(0, " + (settle * 4).toFixed(2) + "px, 0)";
+      var lid = box.querySelector(".box-lid");
+      if (lid) lid.style.transform = "perspective(500px) rotateX(" + (-18 - open * 46).toFixed(2) + "deg)";
+    }
+    heroRaf = window.requestAnimationFrame(heroFrame);
   }
 
-  function stopEmit() {
-    if (emitRaf) window.cancelAnimationFrame(emitRaf);
-    emitRaf = 0;
-    clearChips();
+  function startHero() {
+    paintStars();
+    showProduct(0);
+    if (rail) {
+      rail.addEventListener("click", function (event) {
+        var button = event.target.closest("button");
+        if (!button) return;
+        var id = button.getAttribute("data-product");
+        var index = 0;
+        for (var i = 0; i < products.length; i += 1) if (products[i].id === id) index = i;
+        shown = index;
+        showProduct(index);
+        if (!reduce) heroStart = performance.now() - index * cycle;
+      });
+    }
+    if (!reduce) {
+      window.addEventListener("scroll", function () {
+        if (scrollTick) return;
+        scrollTick = window.requestAnimationFrame(function () {
+          scrollTick = 0;
+          if (starfield) starfield.style.transform = "translate3d(0, " + (window.scrollY * 0.045).toFixed(2) + "px, 0)";
+        });
+      }, { passive: true });
+    }
+    if (reduce) {
+      if (commercial) {
+        commercial.style.opacity = "1";
+        commercial.style.transform = "none";
+      }
+      return;
+    }
+    if (!heroRaf) heroRaf = window.requestAnimationFrame(heroFrame);
   }
 
-  if (video) {
+  function revealSections() {
+    var sections = document.querySelectorAll(".reveal");
+    if (reduce || !("IntersectionObserver" in window)) {
+      for (var i = 0; i < sections.length; i += 1) sections[i].classList.add("is-in");
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i += 1) {
+        if (entries[i].isIntersecting) entries[i].target.classList.add("is-in");
+      }
+    }, { threshold: 0.16 });
+    for (var s = 0; s < sections.length; s += 1) observer.observe(sections[s]);
+  }
+
+  function watchPreviews() {
+    var previews = document.querySelectorAll(".preview");
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var observer = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i += 1) {
+        entries[i].target.classList.toggle("is-live", entries[i].isIntersecting);
+      }
+    }, { threshold: 0.4 });
+    for (var i = 0; i < previews.length; i += 1) observer.observe(previews[i]);
+  }
+
+  function watchFilm() {
+    if (!video) return;
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
@@ -137,10 +214,23 @@
     if (reduce) {
       video.removeAttribute("autoplay");
       video.pause();
-    } else {
-      var playVideo = video.play();
-      if (playVideo && playVideo.catch) playVideo.catch(function () {});
+      return;
     }
+    if (!("IntersectionObserver" in window)) {
+      var playNow = video.play();
+      if (playNow && playNow.catch) playNow.catch(function () {});
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      var visible = entries[0] && entries[0].isIntersecting;
+      if (visible) {
+        var playPromise = video.play();
+        if (playPromise && playPromise.catch) playPromise.catch(function () {});
+      } else {
+        video.pause();
+      }
+    }, { threshold: 0.35 });
+    observer.observe(video);
   }
 
   function syncSoundButton() {
@@ -164,7 +254,7 @@
 
   function setLevel(next) {
     level = next;
-    if (box) box.style.setProperty("--level", next.toFixed(3));
+    if (stage) stage.style.setProperty("--level", next.toFixed(3));
   }
 
   function drawBars(values) {
@@ -184,18 +274,16 @@
     }
   }
 
-  function settle() {
+  function settleAudio() {
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
     setLevel(0);
-    if (box) box.classList.remove("is-live");
-    stopEmit();
     drawBars(null);
   }
 
   function tick() {
     if (!analyser || !audio || audio.paused) {
-      settle();
+      settleAudio();
       return;
     }
     analyser.getByteFrequencyData(freq);
@@ -204,10 +292,6 @@
     for (var i = 0; i < n; i += 1) sum += freq[i];
     var next = Math.min(1, sum / (n * 170));
     setLevel(reduce ? level * 0.85 + next * 0.08 : level * 0.62 + next * 0.38);
-    if (!reduce) {
-      spin = (spin + 1.6 + level * 2.4) % 360;
-      if (box) box.style.setProperty("--spin", spin + "deg");
-    }
     if (canvas && canvas.offsetWidth) drawBars(freq);
     raf = requestAnimationFrame(tick);
   }
@@ -261,17 +345,15 @@
     });
     audio.addEventListener("play", function () {
       syncButtons();
-      if (box) box.classList.add("is-live");
-      startEmit();
       if (!raf) raf = requestAnimationFrame(tick);
     });
     audio.addEventListener("pause", function () {
       syncButtons();
-      settle();
+      settleAudio();
     });
     audio.addEventListener("ended", function () {
       syncButtons();
-      settle();
+      settleAudio();
     });
     syncButtons();
   }
@@ -298,6 +380,11 @@
     new MutationObserver(compactBellaLauncher).observe(widget.shadowRoot, { childList: true, subtree: true });
     return true;
   }
+
+  startHero();
+  revealSections();
+  watchPreviews();
+  watchFilm();
 
   var bellaTries = 0;
   var bellaTimer = window.setInterval(function () {

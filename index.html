@@ -64,79 +64,97 @@
       <section class="hero" id="top">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">TheoryCraft · Dojo Studios</p>
+            <p class="eyebrow">TheoryCraft, from Dojo Studios</p>
             <h1>Your app, launched. <span>$1,500.</span></h1>
-            <p class="subline">One custom web app. You approve the spec. We build it.</p>
+            <p class="subline">One custom web app. You approve the spec. The price on this page is the price you pay.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="https://buy.stripe.com/aFa00kf3e5qOchr1aIfIs04" target="_blank" rel="noopener noreferrer">Buy Fast Build</a>
               <a class="btn btn-ghost" href="intake/">Start your Black Box</a>
             </div>
           </div>
 
-          <div class="hero-visual" id="hero-visual">
-            <div class="device" id="black-box">
-              <div class="device-glow" aria-hidden="true"></div>
-              <div class="device-ring" aria-hidden="true"></div>
-              <div class="emit-layer" id="emit-layer" aria-hidden="true"></div>
-              <div class="phone">
-                <video
-                  id="story-video"
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                  width="1920"
-                  height="1080"
-                  poster="media/start-to-finish.jpg"
-                  preload="metadata"
-                >
-                  <source src="media/start-to-finish.mp4" type="video/mp4" />
-                </video>
-                <img
-                  class="story-poster"
-                  src="media/start-to-finish.jpg"
-                  width="1920"
-                  height="1080"
-                  alt="TheoryCraft launch film: your app, one-shot, $1,500"
-                />
-                <button class="sound-btn" id="story-sound" type="button" aria-pressed="false">Tap for sound</button>
+          <div class="hero-visual">
+            <div class="stage" id="stage">
+              <div class="starfield" id="starfield" aria-hidden="true"></div>
+              <div class="stage-light" aria-hidden="true"></div>
+              <div class="black-box" id="black-box">
+                <div class="box-glow" aria-hidden="true"></div>
+                <div class="box-lid" aria-hidden="true"><span>Black Box</span></div>
+                <div class="box-body"><span>TheoryCraft</span></div>
               </div>
-              <canvas id="spectrum" width="280" height="36" aria-hidden="true"></canvas>
+              <article class="commercial" id="commercial" aria-live="polite">
+                <p class="commercial-kind" id="commercial-kind">text-to-apply hiring</p>
+                <h2 id="commercial-name">TextHired</h2>
+                <p class="commercial-line" id="commercial-line">A flyer goes up. The right person writes back.</p>
+                <div class="commercial-ui" id="commercial-ui"></div>
+              </article>
+              <ul class="name-rail" id="name-rail">
+                <li><button type="button" data-product="texthired"><strong>TextHired</strong><span>text-to-apply hiring</span></button></li>
+                <li><button type="button" data-product="tollkeep"><strong>Tollkeep</strong><span>booking and billing calendar</span></button></li>
+                <li><button type="button" data-product="shy"><strong>Shy &amp; Co</strong><span>a newborn care site</span></button></li>
+                <li><button type="button" data-product="forge"><strong>Forge the Mark</strong><span>a browser game</span></button></li>
+                <li><button type="button" data-product="paid"><strong>Paid</strong><span>the Fast Build receipt</span></button></li>
+                <li><button type="button" data-product="live"><strong>Live</strong><span>finished app, up and reachable</span></button></li>
+                <li><button type="button" data-product="bella"><strong>Call Bella</strong><span>an AI receptionist</span></button></li>
+              </ul>
             </div>
             <div class="theme-player">
               <audio id="theme-audio" preload="none" src="audio/the-black-box.mp3"></audio>
               <button class="theme-btn" id="theme-play" type="button" aria-pressed="false" aria-label="Play theme">Play</button>
               <div class="theme-copy">
                 <p class="theme-label">The Black Box</p>
-                <p class="theme-credit"><a href="audio/the-black-box.mp3">The Black Box, by Dojo Studios</a></p>
+                <p class="theme-credit"><a href="audio/the-black-box.mp3">Song by Dojo Studios</a></p>
               </div>
               <button class="theme-btn theme-mute" id="theme-mute" type="button" aria-pressed="false" aria-label="Mute theme">Mute</button>
+              <canvas id="spectrum" width="280" height="36" aria-hidden="true"></canvas>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section" id="sample">
+      <section class="section reveal" id="sample">
         <div class="wrap">
-          <p class="kicker">Sample, fictional</p>
-          <h2>One idea, shipped.</h2>
-          <p class="lede">Northline Groom is made up. The steps are the real ones.</p>
+          <p class="kicker">A sample, and a fiction</p>
+          <h2>One idea goes in. A working page comes out.</h2>
+          <p class="lede">Northline Groom is a made-up shop. The path is the real one: an idea goes in, a spec is approved, payment clears, and a page is left standing.</p>
+          <div class="film-frame">
+            <video
+              id="story-video"
+              muted
+              loop
+              playsinline
+              width="1920"
+              height="1080"
+              poster="media/start-to-finish.jpg"
+              preload="none"
+            >
+              <source src="media/start-to-finish.mp4" type="video/mp4" />
+            </video>
+            <img
+              class="story-poster"
+              src="media/start-to-finish.jpg"
+              width="1920"
+              height="1080"
+              alt="TheoryCraft launch film, with each product named"
+            />
+            <button class="sound-btn" id="story-sound" type="button" aria-pressed="false">Tap for sound</button>
+          </div>
           <div class="sample-pair">
             <ol class="sample-steps">
               <li>
-                <span class="step-num">01</span>
-                <h3>Idea goes in</h3>
-                <p>A booking page for Northline Groom.</p>
+                <span class="step-num">First</span>
+                <h3>The idea goes in</h3>
+                <p>A booking page for Northline Groom, said in plain words.</p>
               </li>
               <li>
-                <span class="step-num">02</span>
-                <h3>Spec. Approve. Pay.</h3>
-                <p>Four screens. One booking flow. Stripe Checkout in test mode. You approve. You pay $1,500.</p>
+                <span class="step-num">Then</span>
+                <h3>Spec, approval, payment</h3>
+                <p>Four screens. One booking flow. Stripe Checkout, still in test mode. You approve the spec, then you pay $1,500.</p>
               </li>
               <li>
-                <span class="step-num">03</span>
-                <h3>Built. Live.</h3>
-                <p>The page is up. You get the handoff.</p>
+                <span class="step-num">Last</span>
+                <h3>Built, and live</h3>
+                <p>The page is up. The handoff is yours, and so is the work.</p>
               </li>
             </ol>
             <aside class="produce" aria-label="The Black Box producing the sample">
@@ -144,48 +162,48 @@
                 <span>TheoryCraft</span>
               </div>
               <ul class="produce-out">
-                <li>Spec</li>
+                <li>The spec</li>
                 <li class="paid">Paid $1,500</li>
-                <li class="live">LIVE</li>
+                <li class="live">The page is live</li>
               </ul>
-              <p>The box takes the idea. It puts out the spec, the build, and the live page.</p>
+              <p>The box takes the idea in. It returns the spec, the build, and a page already standing in the light.</p>
             </aside>
           </div>
         </div>
       </section>
 
-      <section class="section section-alt" id="get">
+      <section class="section section-alt reveal" id="get">
         <div class="wrap split-lists">
           <div>
-            <h2>What you get</h2>
+            <h2>What the price includes</h2>
             <ul class="plain-list">
-              <li>One custom responsive web app</li>
+              <li>One custom web app that fits a phone and a desk</li>
               <li>Up to 5 core pages or screens</li>
               <li>One primary workflow</li>
               <li>Up to 2 integrations</li>
               <li>One revision round</li>
-              <li>Cloudflare deployment, plus GitHub handoff</li>
-              <li>30-day bug warranty</li>
+              <li>Cloudflare deployment, plus a GitHub handoff</li>
+              <li>A 30-day bug warranty</li>
             </ul>
           </div>
           <div>
-            <h2>Not included</h2>
+            <h2>What it does not include</h2>
             <ul class="plain-list not-list">
-              <li>Native iOS or Android store apps</li>
-              <li>Regulated data, including HIPAA and raw card numbers</li>
+              <li>Native apps sold through the phone app stores</li>
+              <li>Regulated health records, and raw card numbers</li>
               <li>Illegal, fraudulent, or adult work</li>
               <li>A promise of revenue or traffic</li>
               <li>Work outside the approved spec</li>
-              <li>Care Plan hosting. That is $149/mo, optional.</li>
+              <li>Care Plan hosting. That is $149 a month, and optional.</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section class="section" id="timeline">
+      <section class="section reveal" id="timeline">
         <div class="wrap">
-          <h2>The timeline.</h2>
-          <p class="lede">Target delivery is 7 calendar days after the clock starts.</p>
+          <h2>How the days fall.</h2>
+          <p class="lede">Seven calendar days is the target, counted from the morning the clock starts. A delay on your side pauses the count.</p>
           <ol class="timeline">
             <li>
               <span class="step-num">Before</span>
@@ -195,59 +213,71 @@
             <li>
               <span class="step-num">Day 0</span>
               <h3>The clock starts</h3>
-              <p>Payment cleared, intake assets in, spec approved. Your delays pause the clock.</p>
+              <p>Payment has cleared, the intake assets are in, and the spec is approved.</p>
             </li>
             <li>
-              <span class="step-num">Days 1–7</span>
-              <h3>Build</h3>
-              <p>We build the approved spec. Target is 7 calendar days, with a 2-business-day grace margin.</p>
+              <span class="step-num">Days 1 to 7</span>
+              <h3>The build</h3>
+              <p>We build the approved spec. The target is 7 calendar days, with a grace of 2 business days.</p>
             </li>
             <li>
               <span class="step-num">Launch</span>
-              <h3>Live</h3>
-              <p>Deployed. Handoff. The 30-day bug warranty starts.</p>
+              <h3>The page is live</h3>
+              <p>Deployed, handed off, and covered by the 30-day bug warranty.</p>
             </li>
           </ol>
         </div>
       </section>
 
-      <section class="section section-alt" id="work">
+      <section class="section section-alt reveal" id="work">
         <div class="wrap">
+          <p class="kicker">Work already standing</p>
           <h2>Built by TheoryCraft</h2>
+          <p class="lede">Each name is written in full, with a plain line beneath it, and a little of the work still moving.</p>
           <div class="flagships">
-            <!-- FLAGSHIP SLOT 1 -->
             <article class="flagship" data-flagship="1">
-              <a class="flagship-shot" href="https://texthired.com/" target="_blank" rel="noopener noreferrer">
-                <img src="portfolio/texthired.jpg" width="1280" height="800" alt="TextHired homepage for text-to-apply hiring" />
+              <a class="preview preview-hire" href="https://texthired.com/" target="_blank" rel="noopener noreferrer" aria-label="Open TextHired, text-to-apply hiring">
+                <span class="preview-bar">TextHired</span>
+                <span class="preview-title">Hire from a text.</span>
+                <span class="preview-card">Open role. Front desk, weekday mornings.</span>
+                <span class="preview-bubble">I can start Monday.</span>
+                <span class="preview-btn">Invite to interview</span>
               </a>
               <div class="flagship-copy">
                 <p class="kicker">Flagship</p>
                 <h3>TextHired</h3>
-                <p>Text-to-apply hiring for small teams. An all-in-one, self-serve app.</p>
+                <p>Text-to-apply hiring for small teams. A flyer goes up, a reply comes in, and the right person is invited to talk.</p>
                 <a class="btn btn-primary" href="https://texthired.com/" target="_blank" rel="noopener noreferrer">Open TextHired</a>
               </div>
             </article>
-            <!-- FLAGSHIP SLOT 2 -->
             <article class="flagship" data-flagship="2">
-              <a class="flagship-shot" href="https://tollkeep.dojostudios.workers.dev/" target="_blank" rel="noopener noreferrer">
-                <img src="portfolio/tollkeep.jpg" width="1280" height="800" alt="Tollkeep renewal calendar for subscriptions and bills" />
+              <a class="preview preview-cal" href="https://tollkeep.dojostudios.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Tollkeep, a booking and billing calendar">
+                <span class="preview-bar">Tollkeep</span>
+                <span class="preview-title">December</span>
+                <span class="cal-grid" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i>
+                </span>
+                <span class="preview-card">Studio rent, due on the 18th.</span>
               </a>
               <div class="flagship-copy">
                 <p class="kicker">Flagship</p>
                 <h3>Tollkeep</h3>
-                <p>A renewal calendar for subscriptions and bills.</p>
+                <p>A booking and billing calendar. Every bill finds its day, and the day keeps it.</p>
                 <a class="btn btn-ghost" href="https://tollkeep.dojostudios.workers.dev/" target="_blank" rel="noopener noreferrer">Open Tollkeep</a>
               </div>
             </article>
-            <!-- FLAGSHIP SLOT 3 -->
             <article class="flagship" data-flagship="3">
-              <a class="flagship-shot" href="https://shycareco.com/" target="_blank" rel="noopener noreferrer">
-                <img src="portfolio/shyco.jpg" width="1280" height="800" alt="Shy &amp; Co homepage" />
+              <a class="preview preview-care" href="https://shycareco.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Shy and Co, a newborn care site">
+                <span class="preview-bar">Shy &amp; Co</span>
+                <span class="preview-title">Care that arrives quietly.</span>
+                <span class="preview-card">A calm first season, written down.</span>
+                <span class="preview-btn">Book a consultation</span>
               </a>
               <div class="flagship-copy">
                 <p class="kicker">Flagship</p>
-                <h3>Shy &amp; Co: a client website</h3>
-                <p>A live client site, built and maintained by us.</p>
+                <h3>Shy &amp; Co</h3>
+                <p>A newborn care site. A quiet room on the web, where care can begin without noise.</p>
                 <a class="btn btn-ghost" href="https://shycareco.com/" target="_blank" rel="noopener noreferrer">Open the site</a>
               </div>
             </article>
@@ -255,46 +285,57 @@
 
           <div class="mini-grid">
             <article class="mini">
-              <a href="https://dojoreceptionist.com/" target="_blank" rel="noopener noreferrer">
-                <img src="portfolio/bella.jpg" width="1280" height="800" alt="Bella receptionist site" />
+              <a class="preview preview-call" href="https://dojoreceptionist.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Call Bella, an AI receptionist">
+                <span class="preview-bar">Call Bella</span>
+                <span class="call-orb" aria-hidden="true"></span>
+                <span class="preview-title">Someone capable answers.</span>
               </a>
-              <h3>Bella</h3>
-              <a class="text-link" href="https://dojoreceptionist.com/" target="_blank" rel="noopener noreferrer">Open Bella</a>
+              <h3>Call Bella</h3>
+              <p>An AI receptionist. The phone rings, and the caller is heard.</p>
+              <a class="text-link" href="https://dojoreceptionist.com/" target="_blank" rel="noopener noreferrer">Open Call Bella</a>
             </article>
             <article class="mini">
-              <a href="https://dojo-punch.dojostudios.workers.dev/" target="_blank" rel="noopener noreferrer">
-                <img src="portfolio/punch.jpg" width="1280" height="800" alt="Dojo Punch loyalty demo" />
+              <a class="preview preview-punch" href="https://dojo-punch.dojostudios.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Dojo Punch, a loyalty card">
+                <span class="preview-bar">Dojo Punch</span>
+                <span class="punch-row" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="preview-title">A visit, marked.</span>
               </a>
               <h3>Dojo Punch</h3>
-              <a class="text-link" href="https://dojo-punch.dojostudios.workers.dev/" target="_blank" rel="noopener noreferrer">Open Punch</a>
+              <p>A loyalty card for regulars. Each visit leaves a mark.</p>
+              <a class="text-link" href="https://dojo-punch.dojostudios.workers.dev/" target="_blank" rel="noopener noreferrer">Open Dojo Punch</a>
             </article>
             <article class="mini">
-              <a href="https://dojo-games.dojostudios.workers.dev/games/forge-the-mark/" target="_blank" rel="noopener noreferrer">
-                <img src="portfolio/forge-the-mark.jpg" width="1280" height="800" alt="Forge the Mark game title screen" />
+              <a class="preview preview-forge" href="https://dojo-games.dojostudios.workers.dev/games/forge-the-mark/" target="_blank" rel="noopener noreferrer" aria-label="Play Forge the Mark, a browser game">
+                <span class="preview-bar">Forge the Mark</span>
+                <span class="forge-card" aria-hidden="true"><b>Forge the Mark</b><i></i></span>
+                <span class="preview-title">The next mark is yours.</span>
               </a>
               <h3>Forge the Mark</h3>
+              <p>A browser game. A card is dealt face up, and the next mark is yours to make.</p>
               <a class="text-link" href="https://dojo-games.dojostudios.workers.dev/games/forge-the-mark/" target="_blank" rel="noopener noreferrer">Play the game</a>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section" id="founder">
+      <section class="section reveal" id="founder">
         <div class="wrap founder">
           <p class="kicker">Founder</p>
           <h2>Jeremy Alvarado</h2>
-          <p>Marine Corps MAGTF planner, 2009–2015. He runs Dojo Studios on 100+ single-job AI agents.</p>
+          <p>Jeremy planned for the Marine Corps from 2009 to 2015. He runs Dojo Studios with more than a hundred agents, each given one task and a clear end.</p>
         </div>
       </section>
 
-      <section class="section section-alt" id="offers">
+      <section class="section section-alt reveal" id="offers">
         <div class="wrap">
-          <h2>One price. You keep 100%.</h2>
+          <h2>One price. You keep all of it.</h2>
+          <p class="lede">The number on the receipt is the number you pay. The work is handed over whole.</p>
           <div class="offer-grid">
             <article class="offer">
-              <p class="kicker">One-time</p>
+              <p class="kicker">One payment</p>
               <h3>Fast Build</h3>
               <p class="price">$1,500</p>
+              <p class="offer-note">One custom web app, built to the spec you approve.</p>
               <div class="offer-actions">
                 <a class="btn btn-primary" href="https://buy.stripe.com/aFa00kf3e5qOchr1aIfIs04" target="_blank" rel="noopener noreferrer">Buy Fast Build</a>
                 <a class="btn btn-ghost" href="tel:+15418330643">Call Bella</a>
@@ -302,9 +343,10 @@
               <p class="offer-terms">By checking out you agree to our <a href="terms/">Terms</a>.</p>
             </article>
             <article class="offer">
-              <p class="kicker">Monthly</p>
+              <p class="kicker">Each month</p>
               <h3>Care Plan</h3>
               <p class="price">$149/mo</p>
+              <p class="offer-note">Hosting, a watchful eye, and a small polish, if you want the page kept in good order.</p>
               <div class="offer-actions">
                 <a class="btn btn-primary" href="https://buy.stripe.com/7sY5kEf3eg5s81bdXufIs06" target="_blank" rel="noopener noreferrer">Buy Care Plan</a>
                 <a class="btn btn-ghost" href="tel:+15418330643">Call Bella</a>
@@ -315,38 +357,38 @@
         </div>
       </section>
 
-      <section class="section" id="answers">
+      <section class="section reveal" id="answers">
         <div class="wrap">
           <h2>Straight answers.</h2>
           <div class="faq">
             <details>
               <summary>Who owns the code?</summary>
-              <p>You do, after full payment. We keep the reusable templates and tooling. You get a license to use them in your app. <a href="terms/">Terms</a>.</p>
+              <p>You do, after full payment. We keep the reusable templates and tooling. You receive a license to use them in your app. <a href="terms/">Terms</a>.</p>
             </details>
             <details>
-              <summary>What counts as one-shot?</summary>
+              <summary>What counts as one build?</summary>
               <p>One custom web app: up to 5 core pages or screens, one primary workflow, and up to 2 integrations.</p>
             </details>
             <details>
               <summary>What about revisions?</summary>
-              <p>One consolidated revision round, sent within 5 business days of the preview. Anything outside the approved spec is quoted before it starts.</p>
+              <p>One gathered revision round, sent within 5 business days of the preview. Anything outside the approved spec is quoted before it starts.</p>
             </details>
             <details>
               <summary>What is the Care Plan?</summary>
-              <p>$149/mo, cancel anytime. Hosting, monitoring, caretaker fixes, a monthly polish pass, and one small change a month. <a href="terms/">Terms</a>.</p>
+              <p>$149 a month, cancel anytime. Hosting, monitoring, caretaker fixes, a monthly polish, and one small change a month. <a href="terms/">Terms</a>.</p>
             </details>
             <details>
               <summary>What are the refunds?</summary>
-              <p>Refunds follow the <a href="terms/">terms</a>. If we are late only because of our own delay, the late-delivery refunds apply. Care Plan cancellation has no prorated refund.</p>
+              <p>Refunds follow the <a href="terms/">terms</a>. If we are late only because of our own delay, the late-delivery refunds apply. Canceling the Care Plan has no partial refund.</p>
             </details>
           </div>
 
           <div class="bella-block">
-            <p class="bella-label" id="bella-label">Talk to Bella (AI) about TheoryCraft</p>
+            <p class="bella-label" id="bella-label">Talk to Bella, the AI receptionist</p>
             <div id="bella-widget">
               <elevenlabs-convai
                 agent-id="agent_0101masgtet1evza4abeszawasm1"
-                action-text="Talk to Bella (AI) about TheoryCraft"
+                action-text="Talk to Bella, the AI receptionist"
                 variant="compact"
                 start-collapsed="mobile"
                 default-expanded="false"
@@ -363,7 +405,7 @@
       <div class="wrap footer-grid">
         <div>
           <p class="footer-brand">TheoryCraft</p>
-          <p>Dojo Studios LLC · Veneta, Oregon</p>
+          <p>Dojo Studios, a limited liability company. Veneta, Oregon.</p>
         </div>
         <div>
           <a href="tel:+15418330643">541-833-0643</a>
@@ -373,12 +415,12 @@
         </div>
       </div>
       <div class="wrap bella-block bella-block-footer">
-        <p class="bella-label">Talk to Bella (AI) about TheoryCraft</p>
+        <p class="bella-label">Talk to Bella, the AI receptionist</p>
         <p class="bella-call"><a href="#bella-widget">Open the Bella widget</a></p>
         <p class="bella-call"><a href="tel:+15418330643">Call Bella</a></p>
       </div>
       <div class="wrap footer-base">
-        <p>© 2026 Dojo Studios LLC. The intake form opens an email.</p>
+        <p>© 2026 Dojo Studios. The intake form opens an email.</p>
       </div>
     </footer>
 

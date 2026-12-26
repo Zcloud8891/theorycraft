@@ -45,7 +45,7 @@
   function labelFor(total) {
     var hour = Math.floor(total / 60);
     var minute = total % 60;
-    var suffix = hour >= 12 ? "PM" : "AM";
+    var suffix = hour >= 12 ? "in the afternoon" : "in the morning";
     var shown = hour % 12 || 12;
     return shown + ":" + String(minute).padStart(2, "0") + " " + suffix;
   }
