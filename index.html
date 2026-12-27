@@ -77,17 +77,34 @@
             <div class="stage" id="stage">
               <div class="starfield" id="starfield" aria-hidden="true"></div>
               <div class="stage-light" aria-hidden="true"></div>
-              <div class="black-box" id="black-box">
-                <div class="box-glow" aria-hidden="true"></div>
-                <div class="box-lid" aria-hidden="true"><span>Black Box</span></div>
-                <div class="box-body"><span>TheoryCraft</span></div>
+              <div class="summon" id="summon">
+                <div class="depth" id="depth" aria-hidden="true">
+                  <div class="nebula"></div>
+                  <div class="floor"><i></i></div>
+                  <div class="sigil"><i></i><i></i><i></i></div>
+                </div>
+                <div class="black-box" id="black-box">
+                  <div class="box-glow" aria-hidden="true"></div>
+                  <div class="box-back" aria-hidden="true"></div>
+                  <div class="box-lid" aria-hidden="true"><span>Black Box</span></div>
+                  <div class="summon-beam" id="summon-beam" aria-hidden="true"></div>
+                  <div class="summon-ring" id="summon-ring" aria-hidden="true"></div>
+                  <div class="card-slot" id="card-slot">
+                    <div class="card-shadow" aria-hidden="true"></div>
+                    <article class="commercial summon-card" id="commercial" aria-live="polite">
+                      <div class="card-face">
+                        <p class="commercial-kind" id="commercial-kind">text-to-apply hiring</p>
+                        <h2 id="commercial-name">TextHired</h2>
+                        <p class="commercial-line" id="commercial-line">A flyer goes up. The right person writes back.</p>
+                        <div class="commercial-ui" id="commercial-ui"></div>
+                      </div>
+                      <div class="card-foil" aria-hidden="true"></div>
+                      <div class="card-edge" aria-hidden="true"></div>
+                    </article>
+                  </div>
+                  <div class="box-front" aria-hidden="true"><span>TheoryCraft</span></div>
+                </div>
               </div>
-              <article class="commercial" id="commercial" aria-live="polite">
-                <p class="commercial-kind" id="commercial-kind">text-to-apply hiring</p>
-                <h2 id="commercial-name">TextHired</h2>
-                <p class="commercial-line" id="commercial-line">A flyer goes up. The right person writes back.</p>
-                <div class="commercial-ui" id="commercial-ui"></div>
-              </article>
               <ul class="name-rail" id="name-rail">
                 <li><button type="button" data-product="texthired"><strong>TextHired</strong><span>text-to-apply hiring</span></button></li>
                 <li><button type="button" data-product="tollkeep"><strong>Tollkeep</strong><span>booking and billing calendar</span></button></li>

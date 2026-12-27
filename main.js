@@ -119,7 +119,27 @@
     }
   }
 
+  var summon = document.getElementById("summon");
+  var lid = box ? box.querySelector(".box-lid") : null;
+  var heroVisible = true;
+  var px = 0, py = 0, tpx = 0, tpy = 0;
+  cycle = 7600;
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function easeInOut(t) {
+    t = clamp01(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+  function easeOutCubic(t) {
+    t = clamp01(t);
+    return 1 - Math.pow(1 - t, 3);
+  }
+  function setVar(el, name, value) { if (el) el.style.setProperty(name, value); }
+
+  // Timeline within one product cycle (0..1):
+  // 0.00-0.30 pulled out of the box, 0.30-0.84 commercial plays, 0.84-1.00 returns to the box.
   function heroFrame(now) {
+    heroRaf = 0;
     if (!heroStart) heroStart = now;
     var elapsed = now - heroStart;
     var index = Math.floor(elapsed / cycle) % products.length;
@@ -128,22 +148,59 @@
       shown = index;
       showProduct(index);
     }
-    var rise = easeOutExpo(Math.min(1, local / 0.14));
-    var settle = local > 0.9 ? easeOutExpo((local - 0.9) / 0.1) : 0;
-    var y = (1 - rise) * 46 - settle * 16;
-    var scale = 0.78 + rise * 0.22 - settle * 0.08;
-    var opacity = local < 0.1 ? rise : local > 0.92 ? 1 - settle * 0.35 : 1;
+
+    var out = easeOutCubic(local / 0.3);
+    var back = easeInOut((local - 0.84) / 0.16);
+    var lift = out * (1 - back);
+    var hold = clamp01((local - 0.3) / 0.54) * (1 - back);
+    var time = elapsed / 1000;
+    var bob = Math.sin(time * 1.3) * 4 * hold;
+    var sway = Math.sin(time * 0.7) * 2.2 * hold;
+
+    var y = (1 - lift) * 250 - bob;
+    var scale = 0.2 + 0.8 * lift;
+    var rx = (1 - out) * 58 + back * 46;
+    var ry = (1 - out) * -24 + sway + back * 18;
+    var rz = (1 - out) * -7 + back * 5;
+    var opacity = clamp01(local / 0.06) * (1 - clamp01((local - 0.93) / 0.07));
+
     if (commercial) {
-      commercial.style.opacity = opacity.toFixed(3);
-      commercial.style.transform = "translate3d(0, " + y.toFixed(2) + "px, 0) scale(" + scale.toFixed(3) + ")";
+      commercial.style.setProperty("--cy", y.toFixed(2) + "px");
+      commercial.style.setProperty("--cs", scale.toFixed(4));
+      commercial.style.setProperty("--rx", rx.toFixed(2) + "deg");
+      commercial.style.setProperty("--ry", ry.toFixed(2) + "deg");
+      commercial.style.setProperty("--rz", rz.toFixed(2) + "deg");
+      commercial.style.setProperty("--co", opacity.toFixed(3));
+      var foil = local < 0.62 ? clamp01((local - 0.2) / 0.36) : 1;
+      commercial.style.setProperty("--foil", foil.toFixed(3));
+      var shimmer = 0.42 + 0.18 * Math.sin(time * 0.9) + 0.25 * (1 - Math.abs(foil - 0.5) * 2);
+      commercial.style.setProperty("--foil-o", (shimmer * lift).toFixed(3));
     }
-    if (box) {
-      var open = 0.35 + rise * 0.65;
-      box.style.transform = "translate3d(0, " + (settle * 4).toFixed(2) + "px, 0)";
-      var lid = box.querySelector(".box-lid");
-      if (lid) lid.style.transform = "perspective(500px) rotateX(" + (-18 - open * 46).toFixed(2) + "deg)";
-    }
-    heroRaf = window.requestAnimationFrame(heroFrame);
+    var glow = 0.35 + 0.65 * lift;
+    setVar(summon, "--glow", clamp01(glow).toFixed(3));
+    setVar(summon, "--lid", (0.55 + 0.45 * lift).toFixed(3));
+    if (lid) lid.style.transform = "";
+    var beamIn = clamp01(local / 0.08) * (1 - clamp01((local - 0.34) / 0.16));
+    var beamOut = clamp01((local - 0.84) / 0.06) * (1 - clamp01((local - 0.97) / 0.03));
+    setVar(summon, "--beam", (Math.max(beamIn, beamOut * 0.8)).toFixed(3));
+    setVar(summon, "--beam-s", (0.6 + 0.4 * lift).toFixed(3));
+    var ringP = local < 0.4 ? clamp01((local - 0.02) / 0.34) : clamp01((local - 0.84) / 0.14);
+    var ringOn = (local < 0.4 || local > 0.84) ? Math.sin(ringP * Math.PI) : 0;
+    setVar(summon, "--ring-o", (ringOn * 0.9).toFixed(3));
+    setVar(summon, "--ring-s", (0.35 + ringP * 1.1).toFixed(3));
+    setVar(summon, "--shadow-o", (0.15 + 0.75 * lift).toFixed(3));
+    setVar(summon, "--shadow-s", (0.5 + 0.5 * lift).toFixed(3));
+
+    px += (tpx - px) * 0.06;
+    py += (tpy - py) * 0.06;
+    setVar(stage, "--px", px.toFixed(3));
+    setVar(stage, "--py", py.toFixed(3));
+
+    if (heroVisible && !document.hidden) heroRaf = window.requestAnimationFrame(heroFrame);
+  }
+
+  function resumeHero() {
+    if (!reduce && !heroRaf && heroVisible && !document.hidden) heroRaf = window.requestAnimationFrame(heroFrame);
   }
 
   function startHero() {
@@ -159,25 +216,39 @@
         shown = index;
         showProduct(index);
         if (!reduce) heroStart = performance.now() - index * cycle;
+        resumeHero();
       });
-    }
-    if (!reduce) {
-      window.addEventListener("scroll", function () {
-        if (scrollTick) return;
-        scrollTick = window.requestAnimationFrame(function () {
-          scrollTick = 0;
-          if (starfield) starfield.style.transform = "translate3d(0, " + (window.scrollY * 0.045).toFixed(2) + "px, 0)";
-        });
-      }, { passive: true });
     }
     if (reduce) {
       if (commercial) {
-        commercial.style.opacity = "1";
+        commercial.style.setProperty("--co", "1");
         commercial.style.transform = "none";
       }
       return;
     }
-    if (!heroRaf) heroRaf = window.requestAnimationFrame(heroFrame);
+    window.addEventListener("scroll", function () {
+      if (scrollTick) return;
+      scrollTick = window.requestAnimationFrame(function () {
+        scrollTick = 0;
+        if (starfield) starfield.style.transform = "translate3d(0, " + (window.scrollY * 0.045).toFixed(2) + "px, 0)";
+      });
+    }, { passive: true });
+    if (stage && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      stage.addEventListener("pointermove", function (e) {
+        var r = stage.getBoundingClientRect();
+        tpx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        tpy = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      }, { passive: true });
+      stage.addEventListener("pointerleave", function () { tpx = 0; tpy = 0; });
+    }
+    if (stage && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        heroVisible = !!(entries[0] && entries[0].isIntersecting);
+        resumeHero();
+      }, { threshold: 0.05 }).observe(stage);
+    }
+    document.addEventListener("visibilitychange", resumeHero);
+    resumeHero();
   }
 
   function revealSections() {
